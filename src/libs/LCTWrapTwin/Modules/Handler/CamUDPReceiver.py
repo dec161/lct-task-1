@@ -1,4 +1,3 @@
-import cv2
 import numpy as np
 
 from src.libs.LCTWrapTwin.Modules import BaseUDPReceiveHandler
