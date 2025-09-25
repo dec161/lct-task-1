@@ -1,4 +1,5 @@
 import numpy as np
+import cv2
 
 from src.libs.LCTWrapTwin.Modules import BaseUDPReceiveHandler
 
@@ -14,6 +15,7 @@ class CamUDPReceiver(BaseUDPReceiveHandler):
                 self.context.warn(f"Incomplete frame received: {len(message)} bytes, expected {4 + jpeg_size}")
                 return
             jpeg_data = message[4:4 + jpeg_size]
-            self.context.camera_frame = np.frombuffer(jpeg_data, dtype=np.uint8)
+            frame = cv2.imdecode(np.frombuffer(jpeg_data, dtype=np.uint8), cv2.IMREAD_COLOR)
+            self.context.camera_frame = frame
         except Exception as e:
             pass

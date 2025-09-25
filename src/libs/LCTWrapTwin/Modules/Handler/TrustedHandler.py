@@ -94,24 +94,18 @@ class TrustedHandler(BaseHandler):
     def set_ap_wait_lock_release(self):
         self.context.wait_flag = False
 
-    def get_control_color_temperature(self):
-        return self._send_request_with_response("get_control_color_temperature", None)
-
-    def set_grip_lock(self, toggle):
-        if toggle:
-            return self._send_request_with_response("payload_lock", None)
-        else:
-            return self._send_request_with_response("payload_unlock", None)
-
-    def get_reserved_cell_pollution_status(self):
-        return self._send_request_with_response("get_reserved_cell_pollution_status", None)
-
     def get_robot_status(self):
         return {
             "position_x": self.context.robot.position_x,
             "position_y": self.context.robot.position_y,
             "rotation": self.context.robot.rotation,
         }
+
+    def get_brush_speed(self):
+        return self._send_request_with_response("get_brush_speed", {})
+
+    def fix_brush_speed(self):
+        return self._send_request_with_response("set_brush_speed", {"speed": 100})
 
     def run(self):
         self._wait_for_start()

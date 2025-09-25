@@ -87,9 +87,6 @@ class MissionHandler(BaseHandler):
     def set_brush_speed(self, speed):
         return self._send_request_with_response("set_brush_speed", {"speed": speed})
 
-    def get_brush_speed(self):
-        return self._send_request_with_response("get_brush_speed", {})
-
     def get_camera_frame(self):
         return self.context.camera_frame
 
