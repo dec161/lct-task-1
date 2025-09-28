@@ -159,11 +159,11 @@ class HTTPCommandReceiver(BaseHttpTransport):
             return {"status": "OK"}
 
         @self.api.post("/force_fast_begin")
-        async def force_slow_begin(data: Request):
+        async def force_fast_begin(data: Request):
             self.context.r_speed = self.mission_root.ap_hook.default_max_speed * 10
             return {"status": "OK"}
 
         @self.api.post("/force_fast_end")
-        async def force_slow_end(data: Request):
+        async def force_fast_end(data: Request):
             self.context.r_speed = self.mission_root.ap_hook.default_max_speed
             return {"status": "OK"}
