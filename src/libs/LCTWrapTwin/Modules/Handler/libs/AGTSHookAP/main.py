@@ -35,9 +35,9 @@ class AGTSHookAp:
         self.rotation_pid = PID(-0.01, 0, 0, setpoint=0)
         self.rotation_pid.output_limits = (-pi / 4, pi / 4)
         self.position_x_pid = PID(-1, 0, 0, setpoint=0)
-        self.position_x_pid.output_limits = (-self.current_max_speed, self.current_max_speed)
+        self.position_x_pid.output_limits = (-self.current_max_speed*10, self.current_max_speed*10)
         self.position_y_pid = PID(-1, 0, 0, setpoint=0)
-        self.position_y_pid.output_limits = (-self.current_max_speed, self.current_max_speed)
+        self.position_y_pid.output_limits = (-self.current_max_speed*10, self.current_max_speed*10)
         self.current_max_speed = 0.001
         self.rotation_threshold = 2
         self.proximity_threshold = 0.03
@@ -158,11 +158,3 @@ class AGTSHookAp:
             self.driver.set_controls({"x": d1 * self.wheel_radius, "y": d2 * self.wheel_radius, "r": control})
             time.sleep(0.01)
         self.driver.set_controls({"x": 0, "y": 0, "r": 0})
-
-    def set_motors_state(self, toggle=True):
-        self.driver.permission = toggle
-
-    def set_max_speed(self, max_speed):
-        self.current_max_speed = max_speed
-        if self.current_max_speed > (self.absolute_max_speed * 0.707):
-            self.current_max_speed = self.absolute_max_speed * 0.707
