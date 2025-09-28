@@ -115,3 +115,4 @@ class TrustedHandler(BaseHandler):
             Thread(target=self._fabric_next_short_message, daemon=True).start()
         while self.context.mission_state:
             time.sleep(0.1)
+        self.running = False
